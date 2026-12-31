@@ -1,11 +1,16 @@
 import { api } from './api'
-import { useData, Form, Table } from './parts'
+import { useData, Form, Table, money } from './parts'
 
 export function Home({ role }) {
   const notes = useData('/notifications/me')
   const days = useData('/attendance/me')
+  const pay = useData('/payroll/me')
+  const latest = [...pay.rows].sort((a, b) => a.payMonth.localeCompare(b.payMonth)).at(-1)
+  const stats = [['Days present', days.rows.length], ['Notifications', notes.rows.length],
+                 ['Latest net salary', latest ? money(latest.netSalary) : '-']]
   return <>
-    <h2>Dashboard ({role})</h2>
+    <h2>Dashboard</h2>
+    <div className="stats">{stats.map(([k, v]) => <div key={k}><span>{k}</span><b>{v}</b></div>)}</div>
     <button onClick={() => days.act(() => api('/attendance/check-in', 'POST'))}>Check in today</button>
     <p className="msg">{days.msg && 'Check-in failed. You may have already checked in today.'}</p>
     <h3>My attendance</h3><Table rows={days.rows} cols={['date']} />
