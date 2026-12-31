@@ -1,0 +1,25 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: student
+              uri: lb://student-service
+              predicates:
+                - Path=/api/students/**
+            - id: course
+              uri: lb://course-service
+              predicates:
+                - Path=/api/courses/**
+            - id: marks
+              uri: lb://marks-service
+              predicates:
+                - Path=/api/marks/**
+eureka:
+  instance:
+    hostname: localhost

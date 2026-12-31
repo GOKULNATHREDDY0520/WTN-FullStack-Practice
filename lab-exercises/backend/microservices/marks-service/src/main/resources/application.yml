@@ -1,0 +1,19 @@
+server:
+  port: 8083
+spring:
+  kafka:
+    consumer:
+      group-id: marks-service
+      auto-offset-reset: earliest
+  application:
+    name: marks-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/lab_marks?createDatabaseIfNotExist=true
+    username: root
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+eureka:
+  instance:
+    hostname: localhost
