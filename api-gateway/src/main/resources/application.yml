@@ -32,3 +32,7 @@ spring:
               uri: lb://payroll-service
               predicates:
                 - Path=/api/payroll/**
+            - id: notifications
+              uri: lb://notification-service
+              predicates:
+                - Path=/api/notifications/**

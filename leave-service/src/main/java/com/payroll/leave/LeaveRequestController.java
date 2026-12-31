@@ -12,7 +12,11 @@ import org.springframework.web.server.ResponseStatusException;
 @RequestMapping("/api/leaves")
 public class LeaveRequestController {
     private final LeaveRequestRepository repo;
-    public LeaveRequestController(LeaveRequestRepository repo) { this.repo = repo; }
+    private final org.springframework.kafka.core.KafkaTemplate<String, String> kafka;
+    public LeaveRequestController(LeaveRequestRepository repo,
+            org.springframework.kafka.core.KafkaTemplate<String, String> kafka) {
+        this.repo = repo; this.kafka = kafka;
+    }
 
     @GetMapping("/me")
     public List<LeaveRequest> mine(Authentication auth) { return repo.findByEmail(auth.getName()); }
@@ -50,6 +54,10 @@ public class LeaveRequestController {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Leave already decided");
         l.status = status;
         l.decidedBy = auth.getName();
-        return repo.save(l);
+        LeaveRequest saved = repo.save(l);
+        // Key = employee email, value = message
+        kafka.send("leave-events", saved.email,
+            "Your leave from " + saved.startDate + " to " + saved.endDate + " is " + status);
+        return saved;
     }
 }
