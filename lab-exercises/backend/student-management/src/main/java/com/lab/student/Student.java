@@ -23,4 +23,17 @@ public class Student {
     public void setEmail(String v) { email = v; }
     public int getMarks() { return marks; }
     public void setMarks(int v) { marks = v; }
+
+    // One student has one address
+    @OneToOne(cascade = CascadeType.ALL)
+    private Address address;
+
+    // Many students join many courses
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private java.util.Set<Course> courses = new java.util.HashSet<>();
+
+    public Address getAddress() { return address; }
+    public void setAddress(Address v) { address = v; }
+    public java.util.Set<Course> getCourses() { return courses; }
+    public void setCourses(java.util.Set<Course> v) { courses = v; }
 }
