@@ -57,6 +57,33 @@ public class PayrollController {
             "Payroll data is temporarily unavailable. Please try again shortly.");
     }
 
+    public record Report(int id, String name, int workingDays, long presentDays, long leaveDays, String attendanceRate) {}
+
+    @GetMapping("/report")
+    @io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker(name = "payrollData", fallbackMethod = "reportUnavailable")
+    public List<Report> report(@RequestParam String month) {
+        YearMonth ym = YearMonth.parse(month);
+        List<LocalDate> workDays = ym.atDay(1).datesUntil(ym.atEndOfMonth().plusDays(1))
+            .filter(d -> d.getDayOfWeek().getValue() <= 5).toList();
+        var present = attendance.all();
+        var applied = leaves.all();
+        var list = employees.all();
+        return java.util.stream.IntStream.range(0, list.size()).mapToObj(i -> {
+            var e = list.get(i);
+            long came = workDays.stream().filter(d ->
+                present.stream().anyMatch(a -> a.email().equals(e.email()) && a.date().equals(d))).count();
+            long onLeave = workDays.stream().filter(d ->
+                applied.stream().anyMatch(l -> l.email().equals(e.email()) && l.status().equals("APPROVED")
+                    && !d.isBefore(l.startDate()) && !d.isAfter(l.endDate()))).count();
+            return new Report(i + 1, e.name(), workDays.size(), came, onLeave,
+                Math.round(100.0 * came / workDays.size()) + "%");
+        }).toList();
+    }
+
+    private List<Report> reportUnavailable(String month, feign.FeignException e) { throw busy(); }
+
+    private List<Report> reportUnavailable(String month, io.github.resilience4j.circuitbreaker.CallNotPermittedException e) { throw busy(); }
+
     @GetMapping
     public List<Payslip> all() { return repo.findAll(); }
 

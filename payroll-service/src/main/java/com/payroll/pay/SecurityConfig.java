@@ -24,6 +24,7 @@ public class SecurityConfig {
         return http.csrf(c -> c.disable())
             .authorizeHttpRequests(a -> a.requestMatchers("/error", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers("/api/payroll/me").authenticated()
+                .requestMatchers("/api/payroll/report").hasAnyRole("ADMIN", "MANAGER")
                 .anyRequest().hasRole("ADMIN"))
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)))
             .build();

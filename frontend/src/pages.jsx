@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { api } from './api'
 import { useData, Form, Table, money } from './parts'
 
@@ -54,5 +55,21 @@ export function Manage({ role, title, path, fields, cols }) {
     <p className="msg">{d.msg}</p>
     <Table rows={d.rows} cols={cols}
       actions={admin && (r => <button onClick={() => confirm('Delete this record?') && d.act(() => api(path + '/' + r.id, 'DELETE'))}>Delete</button>)} />
+  </>
+}
+
+export function Reports() {
+  const [rows, setRows] = useState([])
+  const [msg, setMsg] = useState('')
+  const show = v => {
+    setMsg('')
+    api('/payroll/report?month=' + v.month).then(setRows).catch(e => { setRows([]); setMsg(e.message) })
+  }
+  return <>
+    <h2>Performance report</h2>
+    <Form label="Show report" fields={[['month', 'Month', 'month']]} onSubmit={show} />
+    <p className="msg">{msg}</p>
+    <Table rows={rows} cols={['name', 'workingDays', 'presentDays', 'leaveDays', 'attendanceRate']} />
+    <button onClick={() => window.print()}>Print</button>
   </>
 }

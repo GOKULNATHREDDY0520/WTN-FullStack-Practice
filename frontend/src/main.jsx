@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
 import { api } from './api'
 import { Form } from './parts'
-import { Home, Leaves, Payslips, Manage } from './pages'
+import { Home, Leaves, Payslips, Manage, Reports } from './pages'
 import './styles.css'
 
 function Login({ onLogin }) {
@@ -47,6 +47,7 @@ function App() {
       <NavLink to="/">Dashboard</NavLink><NavLink to="/leaves">Leaves</NavLink><NavLink to="/payslips">Payslips</NavLink>
       {boss && <NavLink to="/employees">Employees</NavLink>}
       {boss && <NavLink to="/departments">Departments</NavLink>}
+      {boss && <NavLink to="/reports">Reports</NavLink>}
       <small>Signed in as {role}</small>
       <button onClick={logout}>Logout</button>
     </nav>
@@ -60,6 +61,7 @@ function App() {
                  ['designation', 'Designation'], ['basicSalary', 'Basic salary', 'number']]} />} />}
       {boss && <Route path="/departments" element={<Manage key="d" role={role} title="Departments" path="/departments"
         cols={['id', 'name']} fields={[['name', 'Department name']]} />} />}
+      {boss && <Route path="/reports" element={<Reports />} />}
       <Route path="*" element={<Navigate to="/" />} />
     </Routes></main>
   </div></BrowserRouter>
