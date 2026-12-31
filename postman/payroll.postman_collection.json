@@ -1,0 +1,196 @@
+{
+ "info": {
+  "name": "Payroll System",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{token}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "token",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Register",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/auth/register",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"test@example.com\", \"password\": \"password123\"}"
+    }
+   }
+  },
+  {
+   "name": "Login (saves token)",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/auth/login",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"email\": \"test@example.com\", \"password\": \"password123\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "exec": [
+       "pm.collectionVariables.set('token', pm.response.json().token);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "List departments",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/departments"
+   }
+  },
+  {
+   "name": "Add department",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/departments",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"HR\"}"
+    }
+   }
+  },
+  {
+   "name": "List employees",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/employees"
+   }
+  },
+  {
+   "name": "Add employee",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/employees",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"name\": \"New User\", \"email\": \"new@example.com\", \"departmentId\": 1, \"designation\": \"Developer\", \"basicSalary\": 30000}"
+    }
+   }
+  },
+  {
+   "name": "Check in",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/attendance/check-in"
+   }
+  },
+  {
+   "name": "All attendance",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/attendance"
+   }
+  },
+  {
+   "name": "Apply leave",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/leaves",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\"startDate\": \"2027-02-01\", \"endDate\": \"2027-02-02\", \"reason\": \"Personal\"}"
+    }
+   }
+  },
+  {
+   "name": "All leaves",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/leaves"
+   }
+  },
+  {
+   "name": "Approve leave",
+   "request": {
+    "method": "PUT",
+    "url": "http://localhost:8080/api/leaves/1/approve"
+   }
+  },
+  {
+   "name": "Reject leave",
+   "request": {
+    "method": "PUT",
+    "url": "http://localhost:8080/api/leaves/1/reject"
+   }
+  },
+  {
+   "name": "Run payroll",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8080/api/payroll/run?month=2027-01"
+   }
+  },
+  {
+   "name": "All payslips",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/payroll"
+   }
+  },
+  {
+   "name": "Performance report",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/payroll/report?month=2027-01"
+   }
+  },
+  {
+   "name": "My notifications",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8080/api/notifications/me"
+   }
+  }
+ ]
+}
