@@ -12,3 +12,11 @@ spring:
               uri: lb://auth-service
               predicates:
                 - Path=/api/auth/**
+            - id: departments
+              uri: lb://department-service
+              predicates:
+                - Path=/api/departments/**
+            - id: employees
+              uri: lb://employee-service
+              predicates:
+                - Path=/api/employees/**
