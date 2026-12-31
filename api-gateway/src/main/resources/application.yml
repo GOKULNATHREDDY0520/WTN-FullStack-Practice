@@ -20,3 +20,11 @@ spring:
               uri: lb://employee-service
               predicates:
                 - Path=/api/employees/**
+            - id: attendance
+              uri: lb://attendance-service
+              predicates:
+                - Path=/api/attendance/**
+            - id: leaves
+              uri: lb://leave-service
+              predicates:
+                - Path=/api/leaves/**
