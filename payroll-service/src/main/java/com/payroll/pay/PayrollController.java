@@ -19,6 +19,7 @@ public class PayrollController {
     }
 
     @PostMapping("/run")
+    @io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker(name = "payrollData", fallbackMethod = "unavailable")
     public List<Payslip> run(@RequestParam String month) {
         YearMonth ym = YearMonth.parse(month);
         List<LocalDate> workDays = ym.atDay(1).datesUntil(ym.atEndOfMonth().plusDays(1))
@@ -42,6 +43,18 @@ public class PayrollController {
                 .divide(BigDecimal.valueOf(workDays.size()), 2, RoundingMode.HALF_UP);
             return repo.save(p);
         }).toList();
+    }
+
+    // Used when a service that payroll depends on fails
+    private List<Payslip> unavailable(String month, feign.FeignException e) { throw busy(); }
+
+    // Used while the circuit is open, so no calls are made at all
+    private List<Payslip> unavailable(String month, io.github.resilience4j.circuitbreaker.CallNotPermittedException e) { throw busy(); }
+
+    private org.springframework.web.server.ResponseStatusException busy() {
+        return new org.springframework.web.server.ResponseStatusException(
+            org.springframework.http.HttpStatus.SERVICE_UNAVAILABLE,
+            "Payroll data is temporarily unavailable. Please try again shortly.");
     }
 
     @GetMapping
