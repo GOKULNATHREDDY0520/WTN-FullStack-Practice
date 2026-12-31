@@ -28,3 +28,7 @@ spring:
               uri: lb://leave-service
               predicates:
                 - Path=/api/leaves/**
+            - id: payroll
+              uri: lb://payroll-service
+              predicates:
+                - Path=/api/payroll/**

@@ -1,0 +1,14 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: payroll-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/payroll_db?createDatabaseIfNotExist=true
+    username: root
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: update
+jwt:
+  secret: ${JWT_SECRET}
