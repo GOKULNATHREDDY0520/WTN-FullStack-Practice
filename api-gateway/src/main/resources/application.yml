@@ -36,3 +36,7 @@ spring:
               uri: lb://notification-service
               predicates:
                 - Path=/api/notifications/**
+
+eureka:
+  instance:
+    hostname: localhost

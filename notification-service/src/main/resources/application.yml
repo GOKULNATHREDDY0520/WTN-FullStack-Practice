@@ -16,3 +16,7 @@ spring:
       ddl-auto: update
 jwt:
   secret: ${JWT_SECRET}
+
+eureka:
+  instance:
+    hostname: localhost

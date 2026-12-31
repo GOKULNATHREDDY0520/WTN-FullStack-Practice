@@ -11,7 +11,7 @@ public class SecurityConfig {
 
     @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {
         return http.csrf(c -> c.disable())
-            .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/error").permitAll()
+            .authorizeHttpRequests(a -> a.requestMatchers("/api/auth/**", "/error", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated())
             .build();
     }

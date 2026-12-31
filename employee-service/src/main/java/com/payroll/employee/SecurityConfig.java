@@ -23,7 +23,7 @@ public class SecurityConfig {
         converter.setJwtGrantedAuthoritiesConverter(
             jwt -> List.of(new SimpleGrantedAuthority("ROLE_" + jwt.getClaimAsString("role"))));
         return http.csrf(c -> c.disable())
-            .authorizeHttpRequests(a -> a.requestMatchers("/error").permitAll()
+            .authorizeHttpRequests(a -> a.requestMatchers("/error", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/employees/me").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/employees/**").hasAnyRole("ADMIN", "MANAGER")
                 .anyRequest().hasRole("ADMIN"))

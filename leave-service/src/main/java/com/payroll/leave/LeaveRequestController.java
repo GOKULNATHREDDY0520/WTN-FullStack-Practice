@@ -31,6 +31,10 @@ public class LeaveRequestController {
     public LeaveRequest apply(@Valid @RequestBody Apply body, Authentication auth) {
         if (body.endDate().isBefore(body.startDate()))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "End date is before start date");
+        boolean overlaps = repo.findByEmail(auth.getName()).stream().anyMatch(x -> !x.status.equals("REJECTED")
+            && !body.startDate().isAfter(x.endDate) && !body.endDate().isBefore(x.startDate));
+        if (overlaps)
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "You already have leave on these dates");
         LeaveRequest l = new LeaveRequest();
         l.email = auth.getName();
         l.startDate = body.startDate();

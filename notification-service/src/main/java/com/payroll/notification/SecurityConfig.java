@@ -22,7 +22,7 @@ public class SecurityConfig {
         converter.setJwtGrantedAuthoritiesConverter(
             jwt -> List.of(new SimpleGrantedAuthority("ROLE_" + jwt.getClaimAsString("role"))));
         return http.csrf(c -> c.disable())
-            .authorizeHttpRequests(a -> a.requestMatchers("/error").permitAll()
+            .authorizeHttpRequests(a -> a.requestMatchers("/error", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(converter)))
             .build();

@@ -12,3 +12,8 @@ spring:
       ddl-auto: update
 jwt:
   secret: ${JWT_SECRET}
+server.error.include-message: always
+
+eureka:
+  instance:
+    hostname: localhost
